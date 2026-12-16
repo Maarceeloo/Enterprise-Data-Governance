@@ -8,7 +8,7 @@ Authentic captures from the simulated environment, cropped to exclude browser ch
 | [Customer catalog](02_Customer_Catalog.webp) | Column descriptions and glossary/PII metadata | Historical capture before quality tests were configured |
 | [Raw customer checks](03_Raw_Customers_Quality.webp) | Eight failed customer tests | Deliberately injected synthetic defects |
 | [Curated customer checks](04_Curated_Customers_Quality.webp) | Eight successful tests, with Curated case name suffix | Result obtained by restoring known deterministic values |
-| [Incident manager](05_Incident_Manager.webp) | Captured incident status and routing | Historical initial assignment; four later steward assignments and severity changes were verified by API, reflected in the incident register |
+| [Incident manager](05_Incident_Manager.webp) | Captured incident status and routing | Final capture on 16 December 2026: all 12 incidents Assigned; steward routing and all severity levels visually verified. Browser chrome removed. |
 
 See the [verified incident register](../07_Issue_Management/Incident_Register.csv) and [recorded SQL validation results](../06_Data_Quality/Live_Quality_Validation.csv) for the latest observations.
 

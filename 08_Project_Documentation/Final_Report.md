@@ -12,7 +12,7 @@ Show how a governance analyst translates business process risks into accountable
 4. Executed 12 raw quality checks; OpenMetadata generated the associated incidents.
 5. Assigned the eight customer incidents to Daniel Brooks with risk-based severity; preserved raw and applied a transactional correction to curated.Customers.
 6. Executed eight equivalent curated customer tests and compared outcomes.
-7. Exported all 20 actual test definitions from OpenMetadata and independently re-executed their SQL against the database using a read-only login. All 20 violation counts matched the documented results. Assigned the remaining four incidents to their designated stewards and verified their priority levels through the API.
+7. Exported all 20 actual test definitions from OpenMetadata and independently re-executed their SQL against the database using a read-only login. All 20 violation counts matched the documented results. Assigned the remaining four incidents to their designated stewards and verified their assignment through the API and final priority levels in the Incident Manager.
 
 ## Results
 

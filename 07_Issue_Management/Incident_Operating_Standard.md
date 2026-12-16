@@ -8,7 +8,7 @@
 | Severity 2 | Required business field, eligibility or coverage contradiction | missing name; invalid age, status or dates |
 | Severity 3 | Contact-data completeness or format issue | missing phone; invalid email |
 
-These are potential-control-risk priorities, not measured service outages or financial impact. Synthetic defects are deliberately isolated from downstream relationships, making the expected counts reproducible. All 12 incident priorities were applied in the platform; the four Policies and Claims assignments and severities were verified through the API on 16 December 2026.
+These are potential-control-risk priorities, not measured service outages or financial impact. Synthetic defects are deliberately isolated from downstream relationships, making the expected counts reproducible. All 12 incident priorities were applied in the platform; the four Policies and Claims assignments were verified through the API and the final severity levels confirmed in the Incident Manager on 16 December 2026.
 
 ## Routing and lifecycle
 
