@@ -7,7 +7,7 @@ This project starts with business processes and accountability, rather than tool
 
 ## Project presentation
 
-[View the six-slide project presentation (PDF)](08_Project_Documentation/Nexora_Data_Governance_LinkedIn.pdf)
+[View the six-slide project presentation](08_Project_Documentation/Presentation.md) · [Download PDF](https://raw.githubusercontent.com/Maarceeloo/Enterprise-Data-Governance/main/08_Project_Documentation/Nexora_Data_Governance_LinkedIn.pdf)
 
 ## Results
 
