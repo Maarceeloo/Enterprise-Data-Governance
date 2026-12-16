@@ -1,15 +1,15 @@
 # Database design and acceptance criteria
 
-Database: Nexora_Insurance. SQL Server 2022. All data synthetic. Fixed assessment date: 2026-12-01. Raw tables use technical RowID primary keys, nullable business fields and no business foreign keys so intentional defects remain observable. Curated Customers retains RowID and corrects only approved defects. Policies and Claims remain unchanged in curated snapshots; no detailed remediation is in scope for those domains.
+Database: Nexora_Insurance. SQL Server 2022. All data synthetic. Fixed assessment date: 2026-12-01. Raw tables use technical RowID primary keys, nullable business fields and no business foreign keys so intentional defects remain observable. Curated Customers retains RowID and corrects the deliberately injected defects within the simulated remediation scope. Policies and Claims remain unchanged in curated snapshots; no detailed remediation is in scope for those domains.
 
 ## Tables
 - Customers (1000): RowID int, CustomerID int nullable, NationalID varchar(30), FullName varchar(100), Email varchar(150), Phone varchar(30), BirthDate date, Status varchar(20), CreatedAt date, UpdatedAt date.
 - Policies (1500): RowID int, PolicyID int, CustomerID int, CoverageStart date, CoverageEnd date, Premium decimal(12,2), Status varchar(20).
 - Claims (500): RowID int, ClaimID int, PolicyID int, LossDate date, ReportedAt date, ClaimAmount decimal(12,2), Status varchar(20).
 
-Generate deterministic valid records first, then inject disjoint defects. Reserve customer IDs 1–100 for defects; policy references use customer IDs 101–1000. Reserve policy rows 1–100 for defects; claim references use policies 101–1500. All valid customers are adults at assessment date. National IDs are fictional NX-prefixed strings. Emails use example.invalid. Valid policy dates and claim loss/report dates must be consistent. No payment or settlement modelling.
+The generator created deterministic valid records first, then injected disjoint defects. Customer rows 1–100 were reserved for defects; valid policy references use customer IDs 101–1000. Policy rows 1–100 were reserved from valid claim references; valid claim references use policy IDs 101–600. All valid customers are adults at assessment date. National IDs are fictional NX-prefixed strings. Emails use example.invalid. Valid policy dates and claim loss/report dates were generated consistently before defect injection. No payment or settlement modelling.
 
-## Expected rule results (design targets, not measured)
+## Baseline acceptance targets (confirmed by SQL execution)
 | Rule | Predicate / denominator | Injected rows | Expected failures |
 |---|---|---|---:|
 | DQ-C01 | CustomerID nonnull / all 1000 | 1–10 | 10 |
@@ -25,14 +25,13 @@ Generate deterministic valid records first, then inject disjoint defects. Reserv
 | DQ-L01 | PolicyID matches exactly one raw policy / all 500 | 1–10 use nonexistent IDs | 10 |
 | DQ-L02 | LossDate within valid linked coverage / 490 eligible claims | 11–20 outside coverage | 10 |
 
-Uniqueness counts all participating duplicate rows, not only surplus rows. Null customer IDs excluded from uniqueness denominator and covered by completeness. Claim coverage test excludes orphan references, which are covered by L01. Email validation is a basic format check, not deliverability verification. Customer score is passed eligible checks / total eligible checks: expected 7890/7990 = 98.7484%? Correction: 100 failures across 7990 checks (10+20+20+10+10+10+10+10=100), so 7890/7990 = 98.7484%. Customer distinct affected rows: 100. Curated target: 8000/8000 if all defects are corrected using deterministic synthetic source truth, not fabricated real-world values. Report actual measured results separately; do not claim target achievement.
+Uniqueness counts all participating duplicate rows, not only surplus rows. Null IDs are excluded from C02 and covered by C01. L02 excludes orphan or invalid coverage references; L01 detects orphan references. Email validation is a basic format check, not deliverability verification. NationalID uniqueness uses exact SQL equality, without normalization beyond the blank check. Customer check pass rate = passed eligible checks / total eligible checks = 7,890 / 7,990 = 98.7484% (100 failures). There were 100 distinct affected customer rows. After remediation, all 8,000 eligible checks passed. This was expected by construction: the correct synthetic values were known from the generator; it does not establish real-world entity resolution capability.
 
-## Validation gates
-1. Verify table counts, technical keys, baseline valid data, dates and reference logic.
-2. Verify exact expected defect counts and eligible denominators after injection.
-3. Preserve raw data and record approved correction evidence; no automatic real-world duplicate merges.
-4. Verify curated customer results and unchanged policy/claim snapshots.
-5. Test OpenMetadata ingestion and catalog descriptions; SQL is the authoritative quality measurement fallback.
-6. Do not run destructive database recreation. SQL scripts must fail safely if target database already exists, unless explicitly designed for repeatable non-destructive execution.
+## Validation design and execution
+- The generation script checked counts, baseline integrity, dates and references before inserting defects.
+- The baseline validation checked expected counts and denominators after defect injection, and matching snapshots before remediation.
+- The correction script required matching snapshots, preserved raw, restored deterministic known values and validated curated Customers within a transaction.
+- OpenMetadata recorded the raw failures and eight successful curated customer tests. Policies and Claims remain unremediated copies.
+- The setup is deliberately non-destructive: use a fresh isolated SQL Server instance.
 
-The SQL implementation was executed and the initial defects matched the acceptance criteria. Observed results and post-remediation measurements are recorded in [Data Quality Results](../06_Data_Quality/Data_Quality_Results.csv) and the [Final Report](../08_Project_Documentation/Final_Report.md). The baseline validation must be run before the one-time remediation script; it checks that raw and curated snapshots still match.
+See [Data Quality Results](../06_Data_Quality/Data_Quality_Results.csv) and the [Final Report](../08_Project_Documentation/Final_Report.md). The baseline SQL validation checks initial snapshot equality; run it before remediation.

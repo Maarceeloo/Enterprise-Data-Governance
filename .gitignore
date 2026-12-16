@@ -1,0 +1,14 @@
+# Local deployment and credentials
+infrastructure/
+.env
+.env.*
+!.env.example
+*.token
+*.password
+*.pem
+*.key
+*.log
+docker-volume/
+volumes/
+.nexora/
+__pycache__/

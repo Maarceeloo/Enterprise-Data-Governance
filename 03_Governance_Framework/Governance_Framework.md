@@ -4,9 +4,9 @@ Proposed operating model for the fictional Nexora Insurance Group. Roles and mat
 
 | Domain | Data Owner | Data Steward | Technical Custodian |
 |---|---|---|---|
-| Customers | Head of Customer Operations | Customer Operations Lead | IT Database Administrator |
-| Policies | Head of Underwriting | Policy Operations Lead | IT Database Administrator |
-| Claims | Claims Manager | Claims Operations Lead | IT Database Administrator |
+| Customers | Sarah Mitchell — Head of Customer Operations | Daniel Brooks — Customer Operations Lead | IT Database Administrator |
+| Policies | James Wilson — Head of Underwriting | Emily Carter — Policy Operations Lead | IT Database Administrator |
+| Claims | Michael Reed — Claims Manager | Olivia Bennett — Claims Operations Lead | IT Database Administrator |
 
 Owner approves definitions, thresholds and remediation priorities. Steward maintains metadata, reviews quality findings and coordinates corrections. Custodian maintains technical access and executes approved technical changes. Compliance advises on privacy; executive sponsor resolves cross-domain conflicts.
 
@@ -39,4 +39,6 @@ Custom five-level rubric: 1 ad hoc, 2 repeatable, 3 defined, 4 measured, 5 conti
 | Data quality | 1 | 3 | Manual checks; define and execute rules |
 | Issue management | 1 | 3 | Reactive corrections; document customer issue lifecycle |
 
-Targets represent proposed operating maturity, not achieved scores. Final report will distinguish demonstrated portfolio artifacts from organizational adoption.
+Targets represent proposed operating maturity, not achieved scores. The [final report](../08_Project_Documentation/Final_Report.md) distinguishes demonstrated portfolio artifacts from organizational adoption.
+
+See the [incident operating standard](../07_Issue_Management/Incident_Operating_Standard.md) for designed routing, severity and closure criteria.

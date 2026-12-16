@@ -26,4 +26,4 @@ Improve customer data reliability, establish accountability, document critical a
 - Report measured results, limitations and recommendations; do not present proposed controls as deployed production controls.
 
 ## Assumptions
-Individual adult customers in a single fictional jurisdiction; national identifiers are synthetic strings, not real identifiers. Exact formats, thresholds and schema will be finalized before database creation. No production CRM or insurance platform will be deployed.
+Individual adult customers in a single fictional jurisdiction; national identifiers are synthetic strings, not real identifiers. Formats, thresholds and schema were finalized before database creation. No production CRM or insurance platform was deployed.

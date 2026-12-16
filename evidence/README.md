@@ -1,0 +1,13 @@
+# OpenMetadata evidence
+
+Authentic captures from the simulated environment, cropped to exclude browser chrome and re-encoded for the repository. They reflect the state at capture, not necessarily the latest UI.
+
+| Capture | What it supports | Qualification |
+|---|---|---|
+| [Domains](01_Domains_and_Owners.webp) | Three domains and assigned owners | Simulated identities |
+| [Customer catalog](02_Customer_Catalog.webp) | Column descriptions and glossary/PII metadata | Historical capture before quality tests were configured |
+| [Raw customer checks](03_Raw_Customers_Quality.webp) | Eight failed customer tests | Deliberately injected synthetic defects |
+| [Curated customer checks](04_Curated_Customers_Quality.webp) | Eight successful tests, with Curated case name suffix | Result obtained by restoring known deterministic values |
+| [Incident manager](05_Incident_Manager.webp) | Captured incident status and routing | Historical initial assignment; proposed routing and severity changes are not claimed as applied |
+
+See the [final report](../08_Project_Documentation/Final_Report.md) for measurement definitions and limitations. The source process diagrams are editable in Draw.io; their PNG illustrations are redrawn from the same workflow nodes and connections for GitHub viewing.
