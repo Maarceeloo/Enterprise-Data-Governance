@@ -5,6 +5,10 @@ Marcelo Souza Ramos | SQL Server · OpenMetadata · Docker · GitHub Codespaces
 
 This project starts with business processes and accountability, rather than tools. It demonstrates how to identify critical data, document it, measure its quality, route incidents and verify remediation in an insurance scenario. All data and business identities are fictional. Defects were deliberately injected into a deterministic dataset.
 
+## Project presentation
+
+[View the six-slide project presentation (PDF)](08_Project_Documentation/Nexora_Data_Governance_LinkedIn.pdf)
+
 ## Results
 
 | Deliverable | Demonstrated result |
