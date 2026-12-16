@@ -1,0 +1,442 @@
+[
+  {
+    "name": "DQ_C01_CustomerID_Completeness",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C01_CustomerID_Completeness",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT COUNT(*) FROM [Nexora_Insurance].[raw].[Customers] WHERE CustomerID IS NULL"
+      },
+      {
+        "name": "strategy",
+        "value": "COUNT"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C01_CustomerID_Completeness_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C01_CustomerID_Completeness_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT COUNT(*) FROM [Nexora_Insurance].[curated].[Customers] WHERE CustomerID IS NULL"
+      },
+      {
+        "name": "strategy",
+        "value": "COUNT"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C02_CustomerID_Uniqueness",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C02_CustomerID_Uniqueness",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT c.RowID FROM raw.Customers c\n        WHERE c.CustomerID IS NOT NULL\n        AND (\n            SELECT COUNT(*) FROM raw.Customers x\n            WHERE x.CustomerID = c.CustomerID\n        ) > 1"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C02_CustomerID_Uniqueness_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C02_CustomerID_Uniqueness_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT c.RowID FROM curated.Customers c\n        WHERE c.CustomerID IS NOT NULL\n        AND (\n            SELECT COUNT(*) FROM curated.Customers x\n            WHERE x.CustomerID = c.CustomerID\n        ) > 1"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C03_NationalID_Integrity",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C03_NationalID_Integrity",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT c.RowID FROM raw.Customers c\n        WHERE c.NationalID IS NULL\n        OR LTRIM(RTRIM(c.NationalID)) = ''\n        OR (\n            SELECT COUNT(*) FROM raw.Customers x\n            WHERE x.NationalID = c.NationalID\n        ) > 1"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C03_NationalID_Integrity_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C03_NationalID_Integrity_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT c.RowID FROM curated.Customers c\n        WHERE c.NationalID IS NULL\n        OR LTRIM(RTRIM(c.NationalID)) = ''\n        OR (\n            SELECT COUNT(*) FROM curated.Customers x\n            WHERE x.NationalID = c.NationalID\n        ) > 1"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C04_FullName_Completeness",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C04_FullName_Completeness",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM raw.Customers\n        WHERE FullName IS NULL\n        OR LTRIM(RTRIM(FullName)) = ''"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C04_FullName_Completeness_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C04_FullName_Completeness_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM curated.Customers\n        WHERE FullName IS NULL\n        OR LTRIM(RTRIM(FullName)) = ''"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C05_Email_Validity",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C05_Email_Validity",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM raw.Customers\n        WHERE Email IS NULL\n        OR Email NOT LIKE '_%@_%._%'\n        OR LEN(Email) - LEN(REPLACE(Email, '@', '')) <> 1\n        OR CHARINDEX(' ', Email) > 0\n        OR CHARINDEX(CHAR(9), Email) > 0\n        OR CHARINDEX(CHAR(10), Email) > 0\n        OR CHARINDEX(CHAR(13), Email) > 0"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C05_Email_Validity_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C05_Email_Validity_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM curated.Customers\n        WHERE Email IS NULL\n        OR Email NOT LIKE '_%@_%._%'\n        OR LEN(Email) - LEN(REPLACE(Email, '@', '')) <> 1\n        OR CHARINDEX(' ', Email) > 0\n        OR CHARINDEX(CHAR(9), Email) > 0\n        OR CHARINDEX(CHAR(10), Email) > 0\n        OR CHARINDEX(CHAR(13), Email) > 0"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C06_Phone_Completeness",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C06_Phone_Completeness",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM raw.Customers\n        WHERE Phone IS NULL\n        OR LTRIM(RTRIM(Phone)) = ''"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C06_Phone_Completeness_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C06_Phone_Completeness_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM curated.Customers\n        WHERE Phone IS NULL\n        OR LTRIM(RTRIM(Phone)) = ''"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C07_Age_Validity",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C07_Age_Validity",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM raw.Customers\n        WHERE BirthDate IS NULL\n        OR BirthDate > DATEADD(year, -18, CONVERT(date, '20261201'))\n        OR BirthDate <= DATEADD(year, -111, CONVERT(date, '20261201'))"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C07_Age_Validity_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C07_Age_Validity_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM curated.Customers\n        WHERE BirthDate IS NULL\n        OR BirthDate > DATEADD(year, -18, CONVERT(date, '20261201'))\n        OR BirthDate <= DATEADD(year, -111, CONVERT(date, '20261201'))"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C08_Status_Validity",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Customers.DQ_C08_Status_Validity",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM raw.Customers\n        WHERE Status IS NULL\n        OR Status NOT IN ('Active', 'Inactive', 'Pending')"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_C08_Status_Validity_Curated",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.curated.Customers.DQ_C08_Status_Validity_Curated",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM curated.Customers\n        WHERE Status IS NULL\n        OR Status NOT IN ('Active', 'Inactive', 'Pending')"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_L01_Policy_Referential_Integrity",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Claims.DQ_L01_Policy_Referential_Integrity",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT c.RowID FROM raw.Claims c\n        WHERE (\n            SELECT COUNT(*) FROM raw.Policies p\n            WHERE p.PolicyID = c.PolicyID\n        ) <> 1"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_L02_LossDate_Consistency",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Claims.DQ_L02_LossDate_Consistency",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT c.RowID FROM raw.Claims c\n        JOIN raw.Policies p ON p.PolicyID = c.PolicyID\n        WHERE (\n            SELECT COUNT(*) FROM raw.Policies x\n            WHERE x.PolicyID = c.PolicyID\n        ) = 1\n        AND (\n            c.LossDate IS NULL\n            OR p.CoverageStart IS NULL\n            OR p.CoverageEnd IS NULL\n            OR c.LossDate < p.CoverageStart\n            OR c.LossDate > p.CoverageEnd\n        )"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_P01_Customer_Referential_Integrity",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Policies.DQ_P01_Customer_Referential_Integrity",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT p.RowID FROM raw.Policies p\n        WHERE (\n            SELECT COUNT(*) FROM raw.Customers c\n            WHERE c.CustomerID = p.CustomerID\n        ) <> 1"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "name": "DQ_P02_Coverage_Consistency",
+    "fullyQualifiedName": "Nexora_Insurance_SQLServer.Nexora_Insurance.raw.Policies.DQ_P02_Coverage_Consistency",
+    "parameterValues": [
+      {
+        "name": "sqlExpression",
+        "value": "SELECT RowID FROM raw.Policies\n        WHERE CoverageStart IS NULL\n        OR CoverageEnd IS NULL\n        OR CoverageStart > CoverageEnd"
+      },
+      {
+        "name": "strategy",
+        "value": "ROWS"
+      },
+      {
+        "name": "operator",
+        "value": "=="
+      },
+      {
+        "name": "threshold",
+        "value": "0"
+      }
+    ]
+  }
+]
