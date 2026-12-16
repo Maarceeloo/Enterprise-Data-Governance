@@ -35,4 +35,4 @@ Uniqueness counts all participating duplicate rows, not only surplus rows. Null 
 5. Test OpenMetadata ingestion and catalog descriptions; SQL is the authoritative quality measurement fallback.
 6. Do not run destructive database recreation. SQL scripts must fail safely if target database already exists, unless explicitly designed for repeatable non-destructive execution.
 
-SQL implementation and execution remain pending. No actual quality scores have been measured.
+The SQL implementation was executed and the initial defects matched the acceptance criteria. Observed results and post-remediation measurements are recorded in [Data Quality Results](../06_Data_Quality/Data_Quality_Results.csv) and the [Final Report](../08_Project_Documentation/Final_Report.md). The baseline validation must be run before the one-time remediation script; it checks that raw and curated snapshots still match.
