@@ -12,6 +12,7 @@ Show how a governance analyst translates business process risks into accountable
 4. Executed 12 raw quality checks; OpenMetadata generated the associated incidents.
 5. Assigned the eight customer incidents to Daniel Brooks with risk-based severity; preserved raw and applied a transactional correction to curated.Customers.
 6. Executed eight equivalent curated customer tests and compared outcomes.
+7. Exported all 20 actual test definitions from OpenMetadata and independently re-executed their SQL against the database using a read-only login. All 20 violation counts matched the documented results. Assigned the remaining four incidents to their designated stewards and verified their priority levels through the API.
 
 ## Results
 
@@ -26,7 +27,7 @@ Show how a governance analyst translates business process risks into accountable
 
 The raw customer SQL measurement and OpenMetadata results agree. The curated test screen shows eight successful cases and zero failed or aborted tests. Eighty rows were modified; another 20 duplicate-group members were affected by the original uniqueness rules without requiring edits. Record compliance and check-level pass rate have different denominators. The 100% result applies to the eight customer rules in this simulation, not every possible measure or the entire database. **The 100% outcome was achieved by construction:** remediation restores the known deterministic values produced by the generator. It validates the detection, remediation and measurement workflow; it does not demonstrate matching, survivorship, source investigation or recovery of unknown real-world values. No measured downstream business impact is claimed because defect ranges were deliberately isolated.
 
-Raw Policies: 30 affected rows out of 1,500 (98% record compliance). Raw Claims: 20 affected rows out of 500 (96%). These distinct counts follow the deterministic, disjoint defect ranges in the generator and measured rule totals. Both domains remain unremediated; curated.Policies and curated.Claims are unchanged copies, not quality-certified data. All 12 raw incidents were assigned at capture; customer incidents have severity levels. Raw findings deliberately remain visible as source evidence, not falsely marked resolved.
+Raw Policies: 30 affected rows out of 1,500 (98% record compliance). Raw Claims: 20 affected rows out of 500 (96%). These distinct counts follow the deterministic, disjoint defect ranges in the generator and measured rule totals. Both domains remain unremediated; curated.Policies and curated.Claims are unchanged copies, not quality-certified data. All 12 raw incidents were assigned to the designated Data Stewards with risk-based severity: Daniel Brooks (8), Emily Carter (2), and Olivia Bennett (2). Raw findings deliberately remain visible as source evidence, not falsely marked resolved.
 
 ## Root cause and prevention
 
@@ -52,7 +53,7 @@ The root causes below are simulated process-control gaps, not observed real-worl
 | Restore email, phone, birth date or status | Standardize only where a deterministic business rule exists; obtain source evidence and route invalid values to the owner |
 | Validate curated Customers while raw remains unchanged | Fix the entry/source process, deploy preventive validation, verify re-ingestion, then close the incident with approval evidence |
 
-The approval roles and decision process are proposed for this simulated operating model. No independent owner sign-off was captured; the author performed the simulation and technical validation. See the [incident register](../07_Issue_Management/Incident_Register.csv) for observed status, intended routing and documented remediation outcomes.
+The approval roles and decision process are proposed for this simulated operating model. No independent owner sign-off was captured; the author performed the simulation and technical validation. See the [incident register](../07_Issue_Management/Incident_Register.csv) for observed status, verified routing and documented remediation outcomes.
 
 ## Reproduction and limitations
 Use a fresh isolated SQL Server 2022 database. Execute the numbered SQL scripts in 04_Database in order, then the remediation script once. The pre-remediation validation intentionally checks equality between snapshots; it is not a post-remediation test. The remediation script requires an unchanged baseline and fails safely if rerun against corrected data. Do not replace real customer information by these synthetic formulas.

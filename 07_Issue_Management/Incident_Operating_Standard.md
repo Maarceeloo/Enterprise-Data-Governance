@@ -8,7 +8,7 @@
 | Severity 2 | Required business field, eligibility or coverage contradiction | missing name; invalid age, status or dates |
 | Severity 3 | Contact-data completeness or format issue | missing phone; invalid email |
 
-These are potential-control-risk priorities, not measured service outages or financial impact. Synthetic defects are deliberately isolated from downstream relationships, making the expected counts reproducible. Customer priorities were applied in the platform; the proposed priorities for Policies and Claims are documented separately from observed severity.
+These are potential-control-risk priorities, not measured service outages or financial impact. Synthetic defects are deliberately isolated from downstream relationships, making the expected counts reproducible. All 12 incident priorities were applied in the platform; the four Policies and Claims assignments and severities were verified through the API on 16 December 2026.
 
 ## Routing and lifecycle
 
@@ -17,4 +17,4 @@ These are potential-control-risk priorities, not measured service outages or fin
 3. Validate downstream remediation and preserve the original finding. A curated workaround does not resolve an upstream source defect.
 4. In a real system, correct the source, implement preventive controls, verify re-ingestion and retest before closing with the Owner's decision recorded. No independent approval, implemented source prevention or source closure is claimed in this simulation.
 
-The register preserves actual assignees and severity at the captured date. Target steward routing and proposed severity are separate fields pending live confirmation. Changes to the OpenMetadata UI should be verified before changing those observations.
+The register records the latest observed assignees and severity alongside the initial capture. The four Policies and Claims incidents were assigned to their respective Data Stewards, Emily Carter and Olivia Bennett. All raw findings remain open (Assigned).

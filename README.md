@@ -13,11 +13,11 @@ This project starts with business processes and accountability, rather than tool
 | Catalog | 3 logical datasets, 6 physical tables (raw/curated), 48 columns |
 | Business glossary | 12 approved terms, 32 asset associations |
 | Lineage | 3 table relationships, 24 column mappings |
-| Quality assessment | 12 raw tests, 12 incidents |
+| Quality assessment | 12 raw tests, 12 incidents assigned to designated stewards |
 | Customer remediation | 80 rows corrected; raw preserved |
 | Customer quality | 90% → 100% of records pass all 8 rules |
 | Customer check-level pass rate | 98.7484% → 100% (7,890/7,990 → 8,000/8,000) |
-| Remediation verification | 8/8 curated customer tests successful |
+| Remediation verification | 8/8 curated customer tests successful; 20/20 exported SQL definitions independently re-executed and matched expected counts |
 
 **How to interpret the result:** the 100% is achieved by construction by restoring known synthetic values, not by recovering unknown customer information or demonstrating MDM. It applies only to the eight customer rules. Policies and Claims remain unremediated; their curated tables are unchanged snapshots. Raw findings remain open to preserve traceability.
 
@@ -51,6 +51,7 @@ Curated customer checks — eight successful cases after deterministic remediati
 | [04 — Database](04_Database/Database_Design.md) | Data design, deterministic generator and baseline validation |
 | [05 — Metadata management](05_Metadata_Management/Metadata_Management.md) | Catalog, glossary, PII classification and lineage |
 | [06 — Rule catalog](06_Data_Quality/Rule_Catalog.md) | Reference SQL for 12 raw and eight curated checks; eligibility and thresholds |
+| [06 — Exact test definitions](06_Data_Quality/OpenMetadata_Test_Definitions.json) | Actual exported platform configurations; [SQL execution evidence](06_Data_Quality/Live_Quality_Validation.csv) |
 | [06 — Quality results](06_Data_Quality/Data_Quality_Results.csv) | Raw and curated rule-level results |
 | [07 — Incident register](07_Issue_Management/Incident_Register.csv) | Incident evidence, priorities and assignees |
 | [07 — Incident operating standard](07_Issue_Management/Incident_Operating_Standard.md) | Proposed severity, routing and closure criteria |

@@ -17,7 +17,7 @@ OpenMetadata 2.1.0 was deployed in a GitHub Codespace and connected to SQL Serve
 | Policies | James Wilson | Emily Carter |
 | Claims | Michael Reed | Olivia Bennett |
 
-These names are simulated identities. The process-level RACI defines intended accountability; the incident register separates assignees observed at capture from the planned steward routing. The glossary approval workflow was verified as complete, but the captured review UI alone does not establish domain-specific reviewer sign-off.
+These names are simulated identities. The process-level RACI defines intended accountability; the incident register retains the initial assignment alongside the verified steward routing. The glossary approval workflow was verified as complete, but the captured review UI alone does not establish domain-specific reviewer sign-off.
 
 ## Business glossary
 
@@ -27,4 +27,4 @@ These names are simulated identities. The process-level RACI defines intended ac
 | Policies | Insurance Policy; Coverage Period; Insurance Premium |
 | Claims | Insurance Claim; Loss Date; Claim Amount |
 
-Technical IDs, credentials, private service URLs and access tokens are omitted from the portfolio. Metadata changes were performed using the UI and authenticated API. The SQL code is reproducible; the full live catalog configuration is not exported as infrastructure-as-code.
+Credentials, private service URLs and access tokens are omitted from the portfolio; incident identifiers refer only to the synthetic case. Metadata changes were performed using the UI and authenticated API. The SQL code is reproducible; the full live catalog configuration is not exported as infrastructure-as-code.
